@@ -71,7 +71,7 @@ class GameObject:
         self.body_color = body_color
 
     def draw_cell(self, position, color=None, border_color=BORDER_COLOR):
-        """Отрисовывает одну ячейку заданного цвета по указанным координатам."""
+        """Отрисовывает одну ячейку по указанным координатам."""
         rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, color or self.body_color, rect)
         if border_color:
