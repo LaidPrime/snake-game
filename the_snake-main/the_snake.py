@@ -1,4 +1,6 @@
-from random import choice, randint
+"""Модуль классической игры «Змейка» (Изгиб Питона) на базе Pygame."""
+
+from random import choice
 
 import pygame
 
@@ -7,6 +9,7 @@ SCREEN_WIDTH, SCREEN_HEIGHT = 640, 480
 GRID_SIZE = 20
 GRID_WIDTH = SCREEN_WIDTH // GRID_SIZE
 GRID_HEIGHT = SCREEN_HEIGHT // GRID_SIZE
+SCREEN_CENTER = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
 
 # Направления движения:
 UP = (0, -1)
@@ -29,6 +32,13 @@ SNAKE_COLOR = (0, 255, 0)
 # Скорость движения змейки:
 SPEED = 20
 
+# Множество всех ячеек игрового поля:
+ALL_CELLS = {
+    (x * GRID_SIZE, y * GRID_SIZE)
+    for x in range(GRID_WIDTH)
+    for y in range(GRID_HEIGHT)
+}
+
 # Настройка игрового окна:
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), 0, 32)
 
@@ -40,7 +50,26 @@ clock = pygame.time.Clock()
 
 
 # Тут опишите все классы игры.
-...
+class GameObject:
+    """Базовый класс для всех игровых объектов."""
+
+    def __init__(self, body_color=None):
+        """Инициализирует базовые атрибуты объекта: позицию и цвет."""
+        self.position = SCREEN_CENTER
+        self.body_color = body_color
+
+    def draw_cell(self, position, color=None, border_color=BORDER_COLOR):
+        """Отрисовывает одну ячейку заданного цвета по указанным координатам."""
+        rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
+        pygame.draw.rect(screen, color or self.body_color, rect)
+        if border_color:
+            pygame.draw.rect(screen, border_color, rect, 1)
+
+    def draw(self):
+        """Абстрактный метод для отрисовки объекта на игровом поле."""
+        raise NotImplementedError(
+            f'В классе {type(self).__name__} не переопределён метод draw().'
+        )
 
 
 def main():
