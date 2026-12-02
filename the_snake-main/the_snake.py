@@ -72,6 +72,26 @@ class GameObject:
         )
 
 
+class Apple(GameObject):
+    """Класс, описывающий яблоко на игровом поле."""
+
+    def __init__(self, occupied_positions=None, body_color=APPLE_COLOR):
+        """Инициализирует яблоко и задаёт ему случайную свободную позицию."""
+        super().__init__(body_color=body_color)
+        self.randomize_position(occupied_positions or [])
+
+    def randomize_position(self, occupied_positions=None):
+        """Устанавливает случайное положение яблока вне занятых ячеек."""
+        occupied = set(occupied_positions or [])
+        free_cells = tuple(ALL_CELLS - occupied)
+        if free_cells:
+            self.position = choice(free_cells)
+
+    def draw(self):
+        """Отрисовывает яблоко на игровой поверхности."""
+        self.draw_cell(self.position)
+
+
 def main():
     # Инициализация PyGame:
     pygame.init()
@@ -88,12 +108,6 @@ def main():
 if __name__ == '__main__':
     main()
 
-
-# Метод draw класса Apple
-# def draw(self):
-#     rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
-#     pygame.draw.rect(screen, self.body_color, rect)
-#     pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
 
 # # Метод draw класса Snake
 # def draw(self):
