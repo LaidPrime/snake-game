@@ -179,6 +179,7 @@ def main():
     # Тут нужно создать экземпляры классов.
     snake = Snake()
     apple = Apple(occupied_positions=snake.positions)
+    record = 1
     screen.fill(BOARD_BACKGROUND_COLOR)
 
     while True:
@@ -191,6 +192,8 @@ def main():
 
         if snake.get_head_position() == apple.position:
             snake.length += 1
+            record = max(record, snake.length)
+            pygame.display.set_caption(f'Змейка | Рекорд: {record}')
             apple.randomize_position(snake.positions)
         elif snake.get_head_position() in snake.positions[1:]:
             snake.reset()
